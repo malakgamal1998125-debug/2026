@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: linear-gradient(180deg, #3a0d16 0%, #5c1625 50%, #2b0910 100%);
+      color: #f8e8e8;
+      font-family: 'Cairo', sans-serif;
+      min-height: 100vh;
+      text-align: center;
+      padding: 40px 16px 60px;
+    }
+    h1, h2 {
+      font-family: 'Great Vibes', 'Cairo', cursive;
+      font-weight: 700;
+      color: #ffdce0;
+    }
+    h1 { font-size: 3.2rem; margin-bottom: 8px; }
+    .subtitle { font-size: 0.95rem; opacity: 0.85; margin-bottom: 28px; }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+      direction: ltr;
+    }
+    .time-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 220, 224, 0.25);
+      border-radius: 14px;
+      padding: 14px 18px;
+      min-width: 72px;
+      backdrop-filter: blur(6px);
+    }
+    .time-box span { display: block; font-size: 1.7rem; font-weight: 700; }
+    .time-box small { font-size: 0.75rem; opacity: 0.8; }
+
+    .envelope-btn {
+      background: #f5d6d9;
+      color: #4a0e1b;
+      border: none;
+      padding: 18px 34px;
+      border-radius: 16px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease;
+      margin-bottom: 32px;
+      font-family: 'Cairo', sans-serif;
+    }
+    .envelope-btn:hover { transform: scale(1.05); }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 10;
+    }
+    .modal-content {
+      background: #fff5f6;
+      color: #3a0d16;
+      padding: 28px 22px;
+      border-radius: 18px;
+      max-width: 440px;
+      width: 100%;
+      max-height: 80vh;
+      overflow-y: auto;
+      position: relative;
+      line-height: 1.95;
+      text-align: right;
+      white-space: pre-line;
+      font-size: 1rem;
+    }
+    .close-btn {
+      position: sticky;
+      top: 0;
+      float: left;
+      font-size: 1.6rem;
+      cursor: pointer;
+      border: none;
+      background: #fff5f6;
+      color: #3a0d16;
+      padding: 0 6px;
+    }
+
+    .audio-box {
+      margin: 0 auto 40px;
+      max-width: 340px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 14px;
+      border-radius: 16px;
+    }
+    .audio-box p { font-size: 0.9rem; margin-bottom: 8px; opacity: 0.95; }
+    audio { width: 100%; height: 36px; }
+
+    h2 { font-size: 2.4rem; margin-bottom: 18px; }
+    .memories {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 10px 8px 20px;
+      direction: ltr;
+    }
+    .card {
+      flex: 0 0 220px;
+      scroll-snap-align: center;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 10px;
+      border: 1px solid rgba(255, 220, 224, 0.2);
+    }
+    .card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 12px;
+      background: #4f1422;
+      display: block;
+    }
+    .card p { margin-top: 10px; font-size: 0.95rem; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <h1>Happy New Year</h1>
+  <p class="subtitle">Counting down to 2027 ✨</p>
+
+  <div class="countdown" id="countdown">
+    <div class="time-box"><span id="days">00</span><small>Days</small></div>
+    <div class="time-box"><span id="hours">00</span><small>Hours</small></div>
+    <div class="time-box"><span id="minutes">00</span><small>Mins</small></div>
+    <div class="time-box"><span id="seconds">00</span><small>Secs</small></div>
+  </div>
+
+  <button class="envelope-btn" onclick="openModal()">💌 For You — افتح الرسالة</button>
+
+  <div class="modal" id="messageModal">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal()">&times;</button>
+      <h2 style="color:#5c1625; margin-bottom:12px; text-align:center;">لـ جنى ❤️</h2>
+      حاولت أفكر في إني أعمل حاجة تكون مختلفة عن السنة اللي فاتت، ودي هتبقى يعتبر تاني سنة يعني سنتين إلا كام شهر. أنا بحبك أوي أوي يا جنى، لما دخلت حياتك مكنش قصدي إني أخنقك أو أعمل أي حاجة تزعلك. فعلاً أنا بيفرقلي إنك تكوني مبسوطة، زعلك بيزعلني، بغير عليكي، فعلاً بحبك.
+
+      أنا مش عارفة السنة اللي هتبدا دي هتكوني معايا فيها ولا إيه، بس اللي أعرفه إني هفضل أتكلم عنك بالخير وإني فعلاً بحبك، وبتمنالك إنك تكوني مبسوطة دايماً في حياتك وتحققي حلمك. السنة دي إحنا عدينا فيها بالوحش وبالحلو سوا، يمكن آخر فترة مكنتش أحسن حاجة بس أنا هعمل نفسي مش شايفاها عشانك، أنا فعلاً بحبك.
+    </div>
+  </div>
+
+  <div class="audio-box">
+    <p>🎵 Our Song</p>
+    <audio controls>
+      <source src="song.mpeg" type="video/mpeg">
+      <source src="song.mpeg" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <h2>Memories of the Year</h2>
+  <div class="memories">
+    <div class="card"><img src="1.jpeg" alt="January"><p>January</p></div>
+    <div class="card"><img src="2.jpeg" alt="February"><p>February</p></div>
+    <div class="card"><img src="3.jpeg" alt="March"><p>March</p></div>
+    <div class="card"><img src="4.jpeg" alt="April"><p>April</p></div>
+    <div class="card"><img src="5.jpeg" alt="May"><p>May</p></div>
+    <div class="card"><img src="6.jpeg" alt="June"><p>June</p></div>
+    <div class="card"><img src="7.jpeg" alt="July"><p>July</p></div>
+    <div class="card"><img src="8.jpeg" alt="August"><p>August</p></div>
+    <div class="card"><img src="9.jpeg" alt="September"><p>September</p></div>
+    <div class="card"><img src="10.jpeg" alt="October"><p>October</p></div>
+    <div class="card"><img src="11.jpeg" alt="November"><p>November</p></div>
+    <div class="card"><img src="12.jpeg" alt="December"><p>December</p></div>
+  </div>
+
+  <script>
+    const targetDate = new Date("January 1, 2027 00:00:00").getTime();
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+      if (diff <= 0) {
+        document.getElementById("countdown").innerHTML = "<h2>Happy 2027! 🎉</h2>";
+        return;
+      }
+      document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+      document.getElementById("hours").innerText = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      document.getElementById("minutes").innerText = Math.floor((diff / 1000 / 60) % 60);
+      document.getElementById("seconds").innerText = Math.floor((diff / 1000) % 60);
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    function openModal() { document.getElementById("messageModal").style.display = "flex"; }
+    function closeModal() { document.getElementById("messageModal").style.display = "none"; }
+  </script>
+</body>
+</html>
